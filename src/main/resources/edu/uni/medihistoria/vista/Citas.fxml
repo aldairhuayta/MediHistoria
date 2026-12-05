@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.uni.medihistoria.controlador.CitaController">
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="14" right="16" bottom="6" left="16"/>
+            </padding>
+            <Label text="Citas y agenda" styleClass="seccion-titulo"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Fecha"/>
+                <DatePicker fx:id="dpFecha"/>
+                <Label text="Médico"/>
+                <ComboBox fx:id="cmbMedicoFiltro" prefWidth="220" promptText="Todos los médicos"/>
+                <Button text="Todos" styleClass="boton-secundario" onAction="#onTodos"/>
+                <Button text="Actualizar" onAction="#onActualizar"/>
+            </HBox>
+            <Label fx:id="lblResumen" styleClass="subtitulo"/>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tabla">
+            <columns>
+                <TableColumn fx:id="colHora" text="Hora" prefWidth="70"/>
+                <TableColumn fx:id="colPaciente" text="Paciente" prefWidth="220"/>
+                <TableColumn fx:id="colMedico" text="Médico" prefWidth="200"/>
+                <TableColumn fx:id="colMotivo" text="Motivo" prefWidth="180"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                <TableColumn fx:id="colTriaje" text="Triaje" prefWidth="60"/>
+            </columns>
+            <BorderPane.margin>
+                <Insets left="16" right="16"/>
+            </BorderPane.margin>
+        </TableView>
+    </center>
+    <bottom>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="12" right="16" bottom="12" left="16"/>
+            </padding>
+            <VBox fx:id="panelGestion" spacing="8">
+                <Label fx:id="lblPacienteCita" styleClass="subtitulo" wrapText="true"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="80"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="80"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Paciente" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <HBox spacing="8" GridPane.rowIndex="0" GridPane.columnIndex="1" GridPane.columnSpan="3">
+                        <TextField fx:id="txtBuscarPaciente" promptText="DNI (8 dígitos) o apellidos"
+                                   prefWidth="220" onAction="#onBuscarPaciente"/>
+                        <Button text="Buscar" onAction="#onBuscarPaciente"/>
+                        <ComboBox fx:id="cmbPaciente" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                  promptText="Resultado de la búsqueda"/>
+                    </HBox>
+                    <Label text="Médico" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbMedico" maxWidth="Infinity" promptText="Seleccione"
+                              GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Motivo" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                    <TextField fx:id="txtMotivo" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                    <Label text="Fecha" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="dpFechaCita" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Hora" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                    <ComboBox fx:id="cmbHora" maxWidth="Infinity" promptText="Franja de 30 min"
+                              GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                </GridPane>
+                <HBox spacing="8">
+                    <Button text="Nueva cita" styleClass="boton-secundario" onAction="#onNueva"/>
+                    <Button fx:id="btnProgramar" text="Programar" onAction="#onProgramar"/>
+                    <Button fx:id="btnReprogramar" text="Reprogramar" onAction="#onReprogramar"/>
+                    <Button fx:id="btnCancelar" text="Cancelar cita" onAction="#onCancelar"/>
+                </HBox>
+            </VBox>
+            <HBox spacing="8">
+                <Button fx:id="btnFicha" text="Abrir ficha del paciente" styleClass="boton-secundario"
+                        onAction="#onFicha"/>
+            </HBox>
+            <Label fx:id="lblMensaje" styleClass="mensaje-info" wrapText="true"/>
+        </VBox>
+    </bottom>
+</BorderPane>

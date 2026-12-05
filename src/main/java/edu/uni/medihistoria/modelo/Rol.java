@@ -47,6 +47,51 @@ public enum Rol {
         };
     }
 
+    /**
+     * Permiso por acción dentro de un módulo. En Pacientes (matriz del documento, sección 5.2):
+     * Recepcionista crea, lee y actualiza; Médico lee y actualiza; Enfermero solo lee.
+     * Citas: Recepcionista crea, lee y actualiza; Médico y Enfermero solo leen. Triaje: Enfermero crea, lee y
+     * actualiza; Médico solo lee. Consulta: Médico todo; Enfermero solo lee. En los demás módulos, quien puede abrirlos puede usarlos (se afina después).
+     */
+    public boolean puede(Modulo m, Accion a) {
+        if (!puedeAcceder(m)) {
+            return false;
+        }
+        if (m == Modulo.PACIENTES) {
+            return switch (this) {
+                case RECEPCIONISTA -> true;
+                case MEDICO -> a == Accion.LEER || a == Accion.ACTUALIZAR;
+                case ENFERMERO -> a == Accion.LEER;
+                case ADMINISTRADOR -> false;
+            };
+        }
+        if (m == Modulo.CITAS) {
+            // Recepcionista gestiona las citas; Médico (su agenda) y Enfermero solo las consultan
+            return switch (this) {
+                case RECEPCIONISTA -> true;
+                case MEDICO, ENFERMERO -> a == Accion.LEER;
+                default -> false;
+            };
+        }
+        if (m == Modulo.TRIAJE) {
+            // Enfermero registra y corrige el triaje; Médico solo lo consulta
+            return switch (this) {
+                case ENFERMERO -> true;
+                case MEDICO -> a == Accion.LEER;
+                default -> false;
+            };
+        }
+        if (m == Modulo.CONSULTA) {
+            // Médico redacta y cierra la nota SOAP; Enfermero solo la consulta
+            return switch (this) {
+                case MEDICO -> true;
+                case ENFERMERO -> a == Accion.LEER;
+                default -> false;
+            };
+        }
+        return true;
+    }
+
     @Override
     public String toString() {
         return etiqueta;
