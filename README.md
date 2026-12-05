@@ -94,11 +94,23 @@ El `.jar` se genera en `target/medihistoria.jar`. La carpeta `config/` (con `db.
 
 ## Backup de la base de datos
 
-El backup final (`.bak`) se entrega en la carpeta **`db-backup/`**, o bien su enlace de descarga queda indicado en `db-backup/LEEME.txt`.
+El backup final (`.bak`) se entrega en la carpeta **`db-backup/`**. Las instrucciones de restauración también están en `db-backup/LEEME.txt`.
 
-- Nombre del archivo: *(se completa en la entrega final)*
+- Nombre del archivo: `MediHistoria.bak` (carpeta `db-backup/`).
+- Contiene la base de datos `MediHistoria` con datos ficticios de prueba (usuarios, pacientes, citas, triajes y consultas).
 - **Importante:** los datos de pacientes están cifrados. Junto con el `.bak` se entrega el archivo `config/seguridad.properties` por el mismo medio autorizado; sin él la aplicación no puede leer esos datos.
 - Restauración: SSMS → clic derecho en *Databases* → *Restore Database…*, o con `RESTORE DATABASE MediHistoria FROM DISK = '<ruta>\MediHistoria.bak'`.
+
+## Documentación (carpeta `docs/`)
+
+| Archivo | Contenido |
+|---|---|
+| `Grupo1_Coro_Huayta_Ojeda_Vega_ProyectoSoftware.pdf` / `.docx` | Documento de sustentación del proyecto |
+| `MediHistoria.vpp` | Proyecto de Visual Paradigm con los 7 diagramas UML |
+| `pruebas_sprint1.md`, `pruebas_sprint2.md` | Casos de prueba CP-01 a CP-30 con sus resultados |
+| `pruebas_sprint3.md`, `pruebas_sprint4.md` | Protocolo de prueba (procedimiento y resultado esperado) de los Sprints 3 y 4 |
+| `Kit_Linear_*.md` | Planificación de cada sprint en Linear |
+| `FLUJO_DE_TRABAJO.md` | Flujo de ramas, commits y Pull Requests |
 
 ## Flujo de trabajo
 

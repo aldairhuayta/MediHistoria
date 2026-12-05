@@ -1,8 +1,15 @@
-CARPETA DEL BACKUP DE LA BASE DE DATOS
---------------------------------------
-Aqui se colocara el backup final (.bak) de la base de datos MediHistoria
-al momento de la entrega (Semana 15).
+BACKUP DE LA BASE DE DATOS MEDIHISTORIA
+---------------------------------------
+Archivo: MediHistoria.bak
+Contenido: base de datos MediHistoria con datos ficticios de prueba.
 
-Si el archivo supera el limite de GitHub, reemplazar este texto por:
-  - Nombre exacto del archivo: [completar]
-  - Enlace de descarga (Google Drive / OneDrive): [completar]
+Restauracion (SQL Server / SSMS):
+  1. Copiar MediHistoria.bak a una carpeta accesible por SQL Server.
+  2. En SSMS: clic derecho en Databases -> Restore Database... -> Device -> seleccionar el archivo -> OK.
+     O con una consulta:
+       RESTORE DATABASE MediHistoria FROM DISK = '<ruta>\MediHistoria.bak' WITH REPLACE;
+  3. Verificar: 7 tablas y 4 usuarios (admin, dra.ramos, enf.torres, recep.quispe).
+
+Nota: los datos sensibles de pacientes y las notas de consulta estan cifrados.
+La aplicacion los lee con las claves del archivo config/seguridad.properties.
+Ver README.md (seccion 3) para mas detalles.
