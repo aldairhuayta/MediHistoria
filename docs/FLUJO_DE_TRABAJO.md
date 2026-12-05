@@ -47,3 +47,38 @@ Algunas clases dependen de otras, por eso los PR se fusionan en este orden para 
 | 8 | Pantalla principal con menú por rol | `Principal.fxml`, `PrincipalController` |
 | 9 | Gestión de usuarios | `Usuarios.fxml`, `UsuarioController` |
 | 10 | Pruebas del Sprint 1 | resultados en `docs/pruebas_sprint1.md` |
+
+## Orden de integración del Sprint 2
+
+| Orden | Tarea | Archivos |
+|---|---|---|
+| 1 | Permisos por acción y modelo de paciente | `modelo/Accion.java`, `modelo/Rol.java`, `modelo/Paciente.java`, `seguridad/Sesion.java`, `util/Validador.java` |
+| 2 | Script SQL de pacientes cifrados | `database/03_pacientes_cifrados.sql` |
+| 3 | Cifrado de datos sensibles | `seguridad/ConfiguracionSeguridad.java`, `seguridad/CifradoUtil.java`, `config/seguridad.properties.example`, `.gitignore` |
+| 4 | Acceso a datos de pacientes | `datos/PacienteDAO.java` |
+| 5 | Pantalla de pacientes | `Pacientes.fxml`, `controlador/PacienteController.java`, `controlador/PrincipalController.java` |
+| 6 | Pruebas y documentación | `docs/pruebas_sprint2.md`, `README.md`, `docs/GUIA_DEL_CODIGO_SPRINT1.md` |
+
+## Orden de integración del Sprint 3
+
+| Orden | Tarea | Archivos |
+|---|---|---|
+| 1 | Permisos, modelos, franjas y validaciones | `modelo/Rol.java`, `modelo/Cita.java`, `modelo/Triaje.java`, `modelo/ReglaNegocioException.java`, `util/Horario.java`, `util/Validador.java` |
+| 2 | Script SQL de citas y triaje | `database/04_citas_triaje.sql` |
+| 3 | Acceso a datos | `datos/CitaDAO.java`, `datos/TriajeDAO.java`, `datos/UsuarioDAO.java`, `datos/PacienteDAO.java` |
+| 4 | Utilidades de pantalla | `util/Formatos.java`, `util/Alertas.java` |
+| 5 | Pantalla de citas y agenda | `Citas.fxml`, `controlador/CitaController.java` |
+| 6 | Pantalla de triaje | `Triaje.fxml`, `controlador/TriajeController.java`, `controlador/PrincipalController.java` |
+| 7 | Pruebas y documentación | `docs/pruebas_sprint3.md`, `README.md`, `docs/GUIA_DEL_CODIGO_SPRINT1.md` |
+
+## Orden de integración del Sprint 4
+
+| Orden | Tarea | Archivos |
+|---|---|---|
+| 1 | Permisos y modelos | `modelo/Rol.java`, `modelo/Consulta.java`, `modelo/RegistroAuditoria.java` |
+| 2 | Script SQL de inmutabilidad | `database/05_consulta_inmutable.sql` |
+| 3 | Acceso a datos | `datos/ConsultaDAO.java`, `datos/AuditoriaDAO.java`, `datos/CitaDAO.java` |
+| 4 | Pantalla de consulta SOAP | `Consulta.fxml`, `controlador/ConsultaController.java` |
+| 5 | Pantalla de historial | `Historial.fxml`, `controlador/HistorialController.java` |
+| 6 | Pantalla de auditoría y menú | `Auditoria.fxml`, `controlador/AuditoriaController.java`, `Principal.fxml`, `controlador/PrincipalController.java` |
+| 7 | Ejecutable y documentación | `pom.xml`, `docs/pruebas_sprint4.md`, `README.md`, `docs/GUIA_DEL_CODIGO_SPRINT1.md` |

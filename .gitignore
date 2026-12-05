@@ -14,3 +14,9 @@ config/db.properties
 .DS_Store
 Thumbs.db
 *.log
+
+# Claves de cifrado de datos sensibles (NUNCA subir)
+config/seguridad.properties
+
+# Respaldos de la base de datos (pueden contener datos de pacientes)
+db-backup/*.bak

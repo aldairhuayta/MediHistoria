@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.uni.medihistoria.controlador.HistorialController">
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="14" right="16" bottom="6" left="16"/>
+            </padding>
+            <Label text="Historial clínico" styleClass="seccion-titulo"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="DNI (8 dígitos) o apellidos" prefWidth="240"
+                           onAction="#onBuscar"/>
+                <Button text="Buscar" onAction="#onBuscar"/>
+                <ComboBox fx:id="cmbPaciente" prefWidth="360" promptText="Resultado de la búsqueda"/>
+            </HBox>
+            <Label fx:id="lblPaciente" styleClass="subtitulo" wrapText="true"/>
+        </VBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="8">
+                <padding>
+                    <Insets top="6" right="16" bottom="12" left="16"/>
+                </padding>
+                <TableView fx:id="tabla" prefHeight="170" minHeight="120">
+                    <columns>
+                        <TableColumn fx:id="colFecha" text="Fecha y hora" prefWidth="140"/>
+                        <TableColumn fx:id="colMedico" text="Médico" prefWidth="240"/>
+                        <TableColumn fx:id="colMotivo" text="Motivo" prefWidth="260"/>
+                    </columns>
+                </TableView>
+                <Label fx:id="lblTriaje" wrapText="true"/>
+                <Label text="S - Subjetivo"/>
+                <TextArea fx:id="txtSubjetivo" prefRowCount="3" wrapText="true"/>
+                <Label text="O - Objetivo"/>
+                <TextArea fx:id="txtObjetivo" prefRowCount="3" wrapText="true"/>
+                <Label text="A - Análisis"/>
+                <TextArea fx:id="txtAnalisis" prefRowCount="3" wrapText="true"/>
+                <Label text="P - Plan"/>
+                <TextArea fx:id="txtPlan" prefRowCount="3" wrapText="true"/>
+                <Label fx:id="lblMensaje" styleClass="mensaje-info" wrapText="true"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

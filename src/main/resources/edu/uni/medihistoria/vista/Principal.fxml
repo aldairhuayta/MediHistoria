@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="edu.uni.medihistoria.controlador.PrincipalController">
+    <top>
+        <MenuBar>
+            <Menu text="Sistema">
+                <MenuItem text="Inicio" onAction="#onInicio"/>
+                <MenuItem text="Cambiar contraseña" onAction="#onCambiarClave"/>
+                <MenuItem text="Cerrar sesión" onAction="#onCerrarSesion"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Salir" onAction="#onSalir"/>
+            </Menu>
+            <Menu fx:id="menuGestion" text="Gestión clínica">
+                <MenuItem fx:id="miPacientes" text="Pacientes" onAction="#onPacientes"/>
+                <MenuItem fx:id="miCitas" text="Citas" onAction="#onCitas"/>
+                <MenuItem fx:id="miTriaje" text="Triaje" onAction="#onTriaje"/>
+                <MenuItem fx:id="miConsulta" text="Consulta (nota SOAP)" onAction="#onConsulta"/>
+                <MenuItem fx:id="miHistorial" text="Historial clínico" onAction="#onHistorial"/>
+            </Menu>
+            <Menu fx:id="menuAdmin" text="Administración">
+                <MenuItem fx:id="miUsuarios" text="Usuarios" onAction="#onUsuarios"/>
+                <MenuItem fx:id="miAuditoria" text="Auditoría" onAction="#onAuditoria"/>
+                <MenuItem fx:id="miReportes" text="Reportes" onAction="#onReportes"/>
+            </Menu>
+        </MenuBar>
+    </top>
+    <center>
+        <StackPane fx:id="contenido">
+            <VBox alignment="CENTER" spacing="8">
+                <Label fx:id="lblBienvenida" styleClass="titulo-medio"/>
+                <Label fx:id="lblRol" styleClass="subtitulo"/>
+                <Label text="Use el menú superior para acceder a los módulos disponibles para su rol."/>
+            </VBox>
+        </StackPane>
+    </center>
+    <bottom>
+        <HBox styleClass="barra-estado">
+            <Label fx:id="lblSesion"/>
+        </HBox>
+    </bottom>
+</BorderPane>
